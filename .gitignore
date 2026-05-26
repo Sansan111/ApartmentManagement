@@ -1,0 +1,45 @@
+# Environment / secrets
+**/.env
+**/.env.local
+**/.env.*.local
+
+# Node
+node_modules/
+backend/dist/
+web/dist/
+
+# Uploads (user content)
+backend/uploads/
+
+# Flutter
+tenant_app/.dart_tool/
+tenant_app/build/
+tenant_app/.flutter-plugins
+tenant_app/.flutter-plugins-dependencies
+tenant_app/.packages
+
+# iOS
+tenant_app/ios/Pods/
+tenant_app/ios/.symlinks/
+tenant_app/ios/Flutter/Flutter.framework
+tenant_app/ios/Flutter/Flutter.podspec
+
+# macOS
+tenant_app/macos/Pods/
+**/*.xcworkspace/
+tenant_app/ios/Runner.xcworkspace/
+
+# Dart
+**/.dart_tool/
+
+# Claude / AI tooling
+memory/
+skills-lock.json
+CLAUDE.md
+.agents/
+.scratch/
+
+# OS
+.DS_Store
+**/.DS_Store
+Thumbs.db

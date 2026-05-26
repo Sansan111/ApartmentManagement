@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'core/providers/auth_provider.dart';
 import 'core/theme/app_theme.dart';
@@ -6,6 +7,9 @@ import 'screens/auth/login_screen.dart';
 import 'screens/home/home_screen.dart';
 
 void main() {
+  // Disable network font fetching — fonts are bundled in assets/fonts/
+  GoogleFonts.config.allowRuntimeFetching = false;
+
   runApp(
     ChangeNotifierProvider(
       create: (_) => AuthProvider()..init(),

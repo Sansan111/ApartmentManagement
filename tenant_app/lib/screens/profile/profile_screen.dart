@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import '../../core/providers/auth_provider.dart';
 import '../../core/theme/app_theme.dart';
@@ -29,7 +28,8 @@ class ProfileScreen extends StatelessWidget {
                 user?.name.isNotEmpty == true
                     ? user!.name[0].toUpperCase()
                     : '?',
-                style: GoogleFonts.playfairDisplay(
+                style: const TextStyle(
+                    fontFamily: 'PlayfairDisplay',
                     fontSize: 32,
                     color: Colors.white,
                     fontWeight: FontWeight.bold),
@@ -40,7 +40,8 @@ class ProfileScreen extends StatelessWidget {
           Center(
             child: Text(
               user?.name ?? '',
-              style: GoogleFonts.playfairDisplay(
+              style: const TextStyle(
+                  fontFamily: 'PlayfairDisplay',
                   fontSize: 22,
                   fontWeight: FontWeight.bold,
                   color: AppTheme.textPrimary),

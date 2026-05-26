@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class AppTheme {
   // Ember Studio palette
@@ -17,14 +16,29 @@ class AppTheme {
   static const warning = Color(0xFFD97706);
   static const error = Color(0xFFDC2626);
 
-  static TextStyle get _headingBase => GoogleFonts.playfairDisplay(
+  // Bundled font families (assets/fonts/ — no network requests)
+  static const _display = 'PlayfairDisplay';
+  static const _body = 'SourceSans3';
+
+  static TextStyle _heading(double size) => TextStyle(
+        fontFamily: _display,
+        fontSize: size,
         fontWeight: FontWeight.bold,
         letterSpacing: -0.5,
         color: textPrimary,
       );
 
+  static TextStyle _sans(
+          double size, FontWeight weight, Color color) =>
+      TextStyle(
+        fontFamily: _body,
+        fontSize: size,
+        fontWeight: weight,
+        color: color,
+      );
+
   static ThemeData get light {
-    final base = ThemeData(
+    return ThemeData(
       useMaterial3: true,
       colorScheme: ColorScheme.light(
         primary: primary,
@@ -37,30 +51,24 @@ class AppTheme {
         onError: Colors.white,
       ),
       scaffoldBackgroundColor: background,
-    );
-
-    return base.copyWith(
-      textTheme: GoogleFonts.sourceSans3TextTheme(base.textTheme).copyWith(
-        displayLarge: _headingBase.copyWith(fontSize: 64),
-        headlineLarge: _headingBase.copyWith(fontSize: 48),
-        headlineMedium: _headingBase.copyWith(fontSize: 28),
-        titleLarge: GoogleFonts.sourceSans3(
-            fontSize: 20, fontWeight: FontWeight.w600, color: textPrimary),
-        titleMedium: GoogleFonts.sourceSans3(
-            fontSize: 16, fontWeight: FontWeight.w600, color: textPrimary),
-        titleSmall: GoogleFonts.sourceSans3(
-            fontSize: 14, fontWeight: FontWeight.w600, color: textPrimary),
-        bodyLarge: GoogleFonts.sourceSans3(
-            fontSize: 16, fontWeight: FontWeight.w400, color: textPrimary),
-        bodyMedium: GoogleFonts.sourceSans3(
-            fontSize: 14, fontWeight: FontWeight.w400, color: textPrimary),
-        bodySmall: GoogleFonts.sourceSans3(
-            fontSize: 12, fontWeight: FontWeight.w400, color: textSecondary),
-        labelSmall: GoogleFonts.sourceSans3(
-            fontSize: 11,
-            fontWeight: FontWeight.w600,
-            letterSpacing: 0.08,
-            color: textSecondary),
+      fontFamily: _body,
+      textTheme: TextTheme(
+        displayLarge: _heading(64),
+        headlineLarge: _heading(48),
+        headlineMedium: _heading(28),
+        titleLarge: _sans(20, FontWeight.w600, textPrimary),
+        titleMedium: _sans(16, FontWeight.w600, textPrimary),
+        titleSmall: _sans(14, FontWeight.w600, textPrimary),
+        bodyLarge: _sans(16, FontWeight.w400, textPrimary),
+        bodyMedium: _sans(14, FontWeight.w400, textPrimary),
+        bodySmall: _sans(12, FontWeight.w400, textSecondary),
+        labelSmall: TextStyle(
+          fontFamily: _body,
+          fontSize: 11,
+          fontWeight: FontWeight.w600,
+          letterSpacing: 0.08,
+          color: textSecondary,
+        ),
       ),
       appBarTheme: AppBarTheme(
         backgroundColor: background,
@@ -68,8 +76,12 @@ class AppTheme {
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: false,
-        titleTextStyle: GoogleFonts.playfairDisplay(
-            fontSize: 20, fontWeight: FontWeight.bold, color: textPrimary),
+        titleTextStyle: TextStyle(
+          fontFamily: _display,
+          fontSize: 20,
+          fontWeight: FontWeight.bold,
+          color: textPrimary,
+        ),
         iconTheme: const IconThemeData(color: textPrimary),
         shape: const Border(bottom: BorderSide(color: border, width: 1)),
       ),
@@ -116,12 +128,11 @@ class AppTheme {
           backgroundColor: primary,
           foregroundColor: Colors.white,
           elevation: 0,
-          padding:
-              const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-          textStyle: GoogleFonts.sourceSans3(
-              fontSize: 16, fontWeight: FontWeight.w600),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+          shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(8)),
+          textStyle: const TextStyle(
+              fontFamily: _body, fontSize: 16, fontWeight: FontWeight.w600),
         ),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
@@ -129,31 +140,29 @@ class AppTheme {
           backgroundColor: primary,
           foregroundColor: Colors.white,
           elevation: 0,
-          padding:
-              const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-          textStyle: GoogleFonts.sourceSans3(
-              fontSize: 16, fontWeight: FontWeight.w600),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+          shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(8)),
+          textStyle: const TextStyle(
+              fontFamily: _body, fontSize: 16, fontWeight: FontWeight.w600),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           foregroundColor: textPrimary,
           side: const BorderSide(color: border),
-          padding:
-              const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-          textStyle: GoogleFonts.sourceSans3(
-              fontSize: 16, fontWeight: FontWeight.w600),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+          shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(8)),
+          textStyle: const TextStyle(
+              fontFamily: _body, fontSize: 16, fontWeight: FontWeight.w600),
         ),
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
           foregroundColor: primary,
-          textStyle: GoogleFonts.sourceSans3(
-              fontSize: 14, fontWeight: FontWeight.w600),
+          textStyle: const TextStyle(
+              fontFamily: _body, fontSize: 14, fontWeight: FontWeight.w600),
         ),
       ),
       floatingActionButtonTheme: const FloatingActionButtonThemeData(
@@ -175,16 +184,16 @@ class AppTheme {
           const ProgressIndicatorThemeData(color: primary),
       snackBarTheme: SnackBarThemeData(
         backgroundColor: textPrimary,
-        contentTextStyle: GoogleFonts.sourceSans3(
-            color: Colors.white, fontSize: 14),
+        contentTextStyle: const TextStyle(
+            fontFamily: _body, color: Colors.white, fontSize: 14),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
         behavior: SnackBarBehavior.floating,
       ),
       dialogTheme: DialogThemeData(
         backgroundColor: surface,
         elevation: 24,
-        shape:
-            RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12)),
       ),
       listTileTheme: const ListTileThemeData(iconColor: primary),
       checkboxTheme: CheckboxThemeData(
